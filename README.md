@@ -16,3 +16,6 @@ El Virtual DOM es una representación ligera y en memoria del DOM real (la estru
 
 
 ## Tarea 2: Modularización de Interfaz
+
+- **Captura de pantalla**
+![mensaje_por_pantalla](images/image.png)
