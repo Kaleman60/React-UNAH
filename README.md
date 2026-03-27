@@ -25,4 +25,4 @@ El Virtual DOM es una representación ligera y en memoria del DOM real (la estru
 
 ## Tarea 4: Dinamismo y Eventos
 
-![dinamismo](images/)
+![dinamismo](images/image1.png)
