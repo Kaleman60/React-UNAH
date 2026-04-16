@@ -1,5 +1,5 @@
 import React from "react";
-import { defineConfig } from "vite";
+
 
 const UserList = ({ usuarios }) => {
     return (

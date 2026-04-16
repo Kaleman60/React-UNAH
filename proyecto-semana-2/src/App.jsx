@@ -1,19 +1,22 @@
 import React, { useState, useEffect } from 'react';
 import UserList from './components/UserList';
 
-function App(){
-  const [usuarios, setUsuarios] = userState([]);
+function App() {
+  // Corregido: useState en lugar de userState
+  const [usuarios, setUsuarios] = useState([]);
   const [nuevoUsuario, setNuevoUsuario] = useState("");
 
-  useEffect (() => {
+  useEffect(() => {
     fetch("https://jsonplaceholder.typicode.com/users")
-    .then((res) => res.json())
-    .then((data) => setUsuarios(data));
+      .then((res) => res.json())
+      .then((data) => setUsuarios(data))
+      .catch((err) => console.error("Error al cargar usuarios:", err)); // Buena práctica: manejar errores
   }, []);
 
   const agregarUsuario = (e) => {
     e.preventDefault();
-    if (nuevoUsuario.trim() === "")return;
+    if (nuevoUsuario.trim() === "") return;
+    
     const usuario = {
       id: Date.now(),
       name: nuevoUsuario
@@ -24,29 +27,23 @@ function App(){
   };
 
   return (
-    <div style={{ padding:'20px'}}>
+    <div style={{ padding: '20px' }}>
       <h1>Lista de Usuarios</h1>
-      {/*formulario controlado */}
+      
       <form onSubmit={agregarUsuario}>
         <input 
           type="text" 
           placeholder="Nuevo Usuario..."
           value={nuevoUsuario}
           onChange={(e) => setNuevoUsuario(e.target.value)}
+          aria-label="Nombre del nuevo usuario" 
         />
         <button type="submit">Agregar</button>
       </form>
 
+      <UserList usuarios={usuarios} />
     </div>
-  )
-   
-   
+  );
+} // llave de cierre agregada
 
-
-
-
-
- 
-}
-
- export default App; 
+export default App;
