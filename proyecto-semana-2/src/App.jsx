@@ -6,7 +6,7 @@ function App(){
   const [nuevoUsuario, setNuevoUsuario] = useState("");
 
   useEffect (() => {
-    fetch("https://typicode.com")
+    fetch("https://jsonplaceholder.typicode.com/users")
     .then((res) => res.json())
     .then((data) => setUsuarios(data));
   }, []);
@@ -23,25 +23,30 @@ function App(){
     setNuevoUsuario("");
   };
 
-  return(
-    <div style={{ padding: '20px'}}>
+  return (
+    <div style={{ padding:'20px'}}>
       <h1>Lista de Usuarios</h1>
-      {
-        
-      }
-        <form onSubmit={agregarUsuario}>
+      {/*formulario controlado */}
+      <form onSubmit={agregarUsuario}>
         <input 
           type="text" 
-          value={nuevoUsuario} 
-          onChange={(e) => setNuevoUsuario(e.target.value)} 
-          placeholder="Ingrese un nuevo usuario"
+          placeholder="Nuevo Usuario..."
+          value={nuevoUsuario}
+          onChange={(e) => setNuevoUsuario(e.target.value)}
         />
-        <button type="submit">Agregar Usuario</button>
+        <button type="submit">Agregar</button>
       </form>
-       {  <UserList usuarios={usuarios} />  }
-      
-    
-  );
+
+    </div>
+  )
+   
+   
+
+
+
+
+
  
-};
+}
+
  export default App; 
