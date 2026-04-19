@@ -1,35 +1,42 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import ProtectedRoute from './components/ProtectedRoute';
+import Login from './pages/Login';
+import Users from './pages/Users';
+
+// Componente Navbar interno para ver al usuario logueado [cite: 9]
+const Navbar = () => {
+  const { user, logout } = useAuth();
+  return (
+    <nav style={{ padding: '1rem', background: '#6c2841ff', display: 'flex', justifyContent: 'space-between' }}>
+      <div>
+        <Link to="/dashboard">Dashboard</Link> | <Link to="/users">Usuarios</Link> | <Link to="/profile">Perfil</Link>
+      </div>
+      {user && (
+        <div>
+          <span>Bienvenido, <strong>{user.name}</strong></span>
+          <button onClick={logout} style={{ marginLeft: '10px' }}>Salir</button>
+        </div>
+      )}
+    </nav>
+  );
+};
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <AuthProvider>
+      <Router>
+        <Navbar />
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route path="/dashboard" element={<ProtectedRoute><h2>Panel de Control</h2></ProtectedRoute>} />
+          <Route path="/users" element={<ProtectedRoute><Users /></ProtectedRoute>} />
+          <Route path="/profile" element={<ProtectedRoute><h2>Tu Perfil</h2></ProtectedRoute>} />
+          <Route path="*" element={<Login />} />
+        </Routes>
+      </Router>
+    </AuthProvider>
+  );
 }
 
-export default App
+export default App;
